@@ -1,0 +1,347 @@
+┌─────────────────────────────────────────────────────────────────┐
+│           📱 TELEGRAM БОТ ДЛЯ САЛОНА КРАСОТЫ                   │
+│              Полная структура проекта                           │
+└─────────────────────────────────────────────────────────────────┘
+
+SalonBot/
+│
+├── 📄 main.py                      # 🚀 ТОЧКА ВХОДА (131 строк)
+│   ├── Bot initialization
+│   ├── Dispatcher setup
+│   ├── Routers registration
+│   ├── Database middleware
+│   └── Reminder service startup
+│
+├── 📋 requirements.txt             # Зависимости Python
+│   ├── aiogram==3.4.1
+│   ├── aiosqlite==0.19.0
+│   ├── python-dotenv==1.0.0
+│   └── apscheduler==3.10.4
+│
+├── ⚙️ .env                          # Конфигурация (секретная)
+├── ⚙️ .env.example                  # Шаблон конфигурации
+├── 🚫 .gitignore                   # Git ignore файл
+├── 🔧 run_bot.sh                   # Скрипт запуска (BASH)
+│
+├── 📖 Документация (30+ KB)
+│   ├── README.md                   # Основная документация
+│   ├── QUICKSTART.md               # Быстрый старт
+│   ├── DEMO.md                     # Сценарии использования
+│   ├── FEATURES.md                 # Список функций
+│   ├── PROJECT_SUMMARY.md          # Обзор проекта
+│   └── PROJECT_STRUCTURE.txt       # Этот файл
+│
+└── 📁 src/                         # ИСХОДНЫЙ КОД (3,096 строк)
+    │
+    ├── 📁 handlers/                # ОБРАБОТЧИКИ КОМАНД (830 строк)
+    │   ├── __init__.py
+    │   ├── start.py               # 🏠 Главное меню
+    │   │   ├── /start команда
+    │   │   ├── Приветствие
+    │   │   ├── О салоне
+    │   │   └── Навигация "Назад"
+    │   │
+    │   ├── booking.py             # 📝 ЗАПИСЬ КЛИЕНТОВ (520 строк)
+    │   │   ├── BookingStates (FSM)
+    │   │   ├── booking_start         → Выбор услуги
+    │   │   ├── select_service        → Выбор мастера
+    │   │   ├── select_master         → Календарь
+    │   │   ├── navigate_calendar     → Навигация по месяцам
+    │   │   ├── select_date           → Временные слоты
+    │   │   ├── select_time           → Запрос телефона
+    │   │   ├── receive_phone         → Подтверждение
+    │   │   ├── confirm_booking       → ✅ Успех!
+    │   │   ├── cancel_booking        → Отмена записи
+    │   │   ├── my_bookings           → Список записей
+    │   │   └── view_booking          → Детали записи
+    │   │
+    │   ├── loyalty.py             # 🎁 Программа лояльности
+    │   │   ├── show_loyalty
+    │   │   ├── Прогресс визитов
+    │   │   ├── Прогресс-бар
+    │   │   └── Информация о бонусах
+    │   │
+    │   └── admin.py               # 👨‍💼 АДМИН-ПАНЕЛЬ (430 строк)
+    │       ├── /admin команда
+    │       ├── admin_menu            → Главная админки
+    │       ├── admin_today           → Записи на сегодня
+    │       ├── admin_week            → Записи на неделю
+    │       ├── admin_view_booking    → Детали записи
+    │       ├── admin_confirm         → Подтверждение
+    │       ├── admin_complete        → Завершение (+ лояльность)
+    │       ├── admin_cancel          → Отмена
+    │       ├── admin_stats           → Статистика
+    │       ├── admin_clients         → База клиентов
+    │       └── admin_block           → Блокировка времени
+    │
+    ├── 📁 services/                # БИЗНЕС-ЛОГИКА (660 строк)
+    │   ├── __init__.py
+    │   │
+    │   ├── booking_service.py     # Логика бронирования
+    │   │   ├── get_available_slots()
+    │   │   ├── find_next_available_slot()
+    │   │   ├── validate_booking()
+    │   │   └── get_upcoming_bookings()
+    │   │
+    │   ├── notification_service.py # Уведомления
+    │   │   ├── send_reminder_day_before()
+    │   │   ├── send_reminder_hour_before()
+    │   │   ├── send_booking_confirmation()
+    │   │   ├── notify_admins_new_booking()
+    │   │   ├── notify_admins_cancelled()
+    │   │   └── send_loyalty_bonus_notification()
+    │   │
+    │   ├── stats_service.py       # Статистика
+    │   │   ├── get_daily_stats()
+    │   │   ├── get_weekly_stats()
+    │   │   ├── get_monthly_stats()
+    │   │   ├── get_popular_services()
+    │   │   ├── get_client_statistics()
+    │   │   ├── get_master_workload()
+    │   │   └── get_revenue_forecast()
+    │   │
+    │   └── reminder_service.py    # ⏰ ПЛАНИРОВЩИК (160 строк)
+    │       ├── ReminderService
+    │       ├── APScheduler setup
+    │       ├── send_day_before_reminders()   → Cron 19:00
+    │       ├── send_hour_before_reminders()  → Interval 10 min
+    │       └── test_reminders()
+    │
+    ├── 📁 database/                # БАЗА ДАННЫХ (560 строк)
+    │   ├── __init__.py
+    │   └── database.py            # 🗄️ SQLite + aiosqlite
+    │       ├── init_db()           → Создание таблиц
+    │       ├── init_test_data()    → Тестовые данные
+    │       │
+    │       ├── 👤 USERS (методы):
+    │       │   ├── add_user()
+    │       │   ├── get_user()
+    │       │   ├── update_user_phone()
+    │       │   ├── is_admin()
+    │       │   └── set_admin()
+    │       │
+    │       ├── 💅 SERVICES (методы):
+    │       │   ├── get_all_services()
+    │       │   └── get_service()
+    │       │
+    │       ├── 👩‍💼 MASTERS (методы):
+    │       │   ├── get_all_masters()
+    │       │   └── get_master()
+    │       │
+    │       ├── 📅 BOOKINGS (методы):
+    │       │   ├── create_booking()
+    │       │   ├── get_booking()
+    │       │   ├── get_user_bookings()
+    │       │   ├── get_bookings_by_date()
+    │       │   ├── update_booking_status()
+    │       │   └── is_slot_available()
+    │       │
+    │       ├── 🚫 BLOCKED_SLOTS (методы):
+    │       │   ├── block_slot()
+    │       │   ├── unblock_slot()
+    │       │   └── get_blocked_slots()
+    │       │
+    │       ├── 🎁 LOYALTY (методы):
+    │       │   ├── increment_loyalty()
+    │       │   ├── reset_loyalty()
+    │       │   └── get_loyalty_progress()
+    │       │
+    │       └── 📊 STATISTICS (методы):
+    │           ├── get_stats()
+    │           └── get_all_clients()
+    │
+    └── 📁 utils/                   # УТИЛИТЫ (740 строк)
+        ├── __init__.py
+        │
+        ├── config.py              # ⚙️ Конфигурация (60 строк)
+        │   ├── Config class
+        │   ├── Загрузка из .env
+        │   ├── BOT_TOKEN
+        │   ├── SALON_* настройки
+        │   ├── ADMIN_IDS
+        │   ├── LOYALTY_*
+        │   └── REMINDER_*
+        │
+        ├── keyboards.py           # ⌨️ КЛАВИАТУРЫ (400 строк)
+        │   ├── get_main_menu_keyboard()
+        │   ├── get_services_keyboard()
+        │   ├── get_masters_keyboard()
+        │   ├── get_calendar_keyboard()       → 📅 Календарь!
+        │   ├── get_time_slots_keyboard()
+        │   ├── get_phone_request_keyboard()
+        │   ├── get_booking_confirmation_keyboard()
+        │   ├── get_my_bookings_keyboard()
+        │   ├── get_booking_management_keyboard()
+        │   ├── get_admin_menu_keyboard()
+        │   ├── get_admin_booking_keyboard()
+        │   ├── get_cancel_confirmation_keyboard()
+        │   └── get_back_button()
+        │
+        └── time_utils.py          # 🕐 Работа с временем (280 строк)
+            ├── MONTH_NAMES (русские)
+            ├── WEEKDAY_NAMES (русские)
+            ├── get_today()
+            ├── get_date_str()
+            ├── parse_date()
+            ├── format_date_russian()
+            ├── format_date_short()
+            ├── get_calendar_dates()          → 📅 Генерация календаря
+            ├── generate_time_slots()
+            ├── is_working_day()
+            ├── get_working_hours()
+            ├── is_time_passed()
+            ├── get_next_days()
+            └── add_minutes_to_time()
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│                        💾 БАЗА ДАННЫХ                           │
+└─────────────────────────────────────────────────────────────────┘
+
+📊 salon.db (SQLite)
+│
+├── 👤 users
+│   ├── user_id (PK)
+│   ├── username
+│   ├── phone
+│   ├── first_name
+│   ├── is_admin
+│   ├── loyalty_visits
+│   └── created_at
+│
+├── 💅 services
+│   ├── id (PK)
+│   ├── name
+│   ├── duration
+│   ├── price
+│   ├── description
+│   └── is_active
+│
+├── 👩‍💼 masters
+│   ├── id (PK)
+│   ├── name
+│   ├── specialization
+│   ├── working_hours (JSON)
+│   └── is_active
+│
+├── 📅 bookings
+│   ├── id (PK)
+│   ├── user_id (FK)
+│   ├── service_id (FK)
+│   ├── master_id (FK)
+│   ├── date
+│   ├── time
+│   ├── status
+│   ├── created_at
+│   └── notes
+│
+└── 🚫 blocked_slots
+    ├── id (PK)
+    ├── master_id (FK)
+    ├── date
+    ├── time
+    └── reason
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│                     🔄 ПРОЦЕСС ЗАПИСИ (UML)                     │
+└─────────────────────────────────────────────────────────────────┘
+
+Клиент                    Бот                     База данных
+  │                        │                           │
+  ├─── /start ───────────→│                           │
+  │                        ├──── add_user() ─────────→│
+  │                        │                           │
+  ├── Записаться ────────→│                           │
+  │                        ├─ get_all_services() ────→│
+  │                        │←──────────────────────────┤
+  │                        │                           │
+  ├── Выбор услуги ──────→│                           │
+  │                        ├─ get_all_masters() ─────→│
+  │                        │←──────────────────────────┤
+  │                        │                           │
+  ├── Выбор мастера ─────→│                           │
+  │                        │  [Генерация календаря]    │
+  │                        │                           │
+  ├── Выбор даты ────────→│                           │
+  │                        ├─ get_bookings_by_date()→ │
+  │                        ├─ get_blocked_slots() ───→│
+  │                        │  [Фильтрация слотов]      │
+  │                        │                           │
+  ├── Выбор времени ─────→│                           │
+  │                        ├─ is_slot_available() ───→│
+  │                        │                           │
+  ├── Отправка телефона ─→│                           │
+  │                        ├─ update_user_phone() ───→│
+  │                        │                           │
+  ├── Подтверждение ─────→│                           │
+  │                        ├─ create_booking() ──────→│
+  │                        ├─ update_status() ────────→│
+  │                        │                           │
+  │←── ✅ Успех! ──────────┤                           │
+  │                        │                           │
+  │                        ├─→ [Уведомить админов]    │
+  │                        │                           │
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│                   ⏰ ПЛАНИРОВЩИК НАПОМИНАНИЙ                    │
+└─────────────────────────────────────────────────────────────────┘
+
+APScheduler
+│
+├── 📅 Напоминания за день
+│   ├── Триггер: Cron (19:00 ежедневно)
+│   ├── Функция: send_day_before_reminders()
+│   ├── Действие: Получить записи на завтра
+│   └── Отправить: "Завтра в X:XX у вас запись..."
+│
+└── ⏰ Напоминания за час
+    ├── Триггер: Interval (каждые 10 минут)
+    ├── Функция: send_hour_before_reminders()
+    ├── Действие: Получить записи через 50-70 мин
+    └── Отправить: "Через час у вас запись..."
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│                        📈 МЕТРИКИ                               │
+└─────────────────────────────────────────────────────────────────┘
+
+Код:
+  ├── Всего строк Python:      3,227
+  ├── main.py:                   131
+  ├── handlers/:                 830
+  ├── services/:                 660
+  ├── database/:                 560
+  └── utils/:                    740
+
+Файлы:
+  ├── Python модулей:             18
+  ├── Документации:                6
+  ├── Конфигурации:                3
+  └── Всего:                      27
+
+База данных:
+  ├── Таблиц:                      5
+  ├── Методов CRUD:              50+
+  └── Индексы:                     4
+
+Функции:
+  ├── Обработчиков команд:       15+
+  ├── Клавиатур:                 13
+  ├── Сервисных функций:         25+
+  └── Утилит:                    20+
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│                      ✨ ГОТОВО К ЗАПУСКУ                        │
+└─────────────────────────────────────────────────────────────────┘
+
+$ cd SalonBot
+$ pip install -r requirements.txt
+$ cp .env.example .env
+$ nano .env  # добавить BOT_TOKEN
+$ python main.py
+
+🎉 БОТ РАБОТАЕТ!
+
